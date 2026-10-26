@@ -26,11 +26,13 @@ from typing import Annotated
 
 import typer
 
-# Typer vendors Click under ``typer._click``; usage errors raised in
-# non-standalone mode are instances of this vendored ``ClickException``, not the
-# stand-alone ``click`` package (which is not installed). Catch the vendored
-# types so ``isinstance`` matches what Typer actually raises.
-from typer._click.exceptions import Abort, ClickException
+# ``typer.Abort`` is the public abort signal (moved out of ``typer._click`` in
+# 0.27.2). Usage errors raised in non-standalone mode are still instances of
+# the vendored ``ClickException`` under ``typer._click`` (not the stand-alone
+# ``click`` package, which is not installed), so catch that private type for
+# ``isinstance`` matching.
+from typer import Abort
+from typer._click.exceptions import ClickException
 from typer.main import get_command
 
 

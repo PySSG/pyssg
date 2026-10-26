@@ -11,6 +11,14 @@ version or commit if you depend on it.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-10-26
+
+### Fixed
+
+- **CLI import under Typer 0.27+** — `Abort` is imported from the public
+  `typer` namespace instead of private `typer._click.exceptions`, so fresh
+  installs that resolve Typer 0.27.2+ no longer fail at import time.
+
 ## [0.3.0] - 2026-06-04
 
 CLI overhaul. The command-line surface was rebuilt on Typer as a discoverable
@@ -126,7 +134,8 @@ incremental rebuild is byte-identical to a full rebuild.
   References section of the docs site from Python docstrings.
 - **CLI** — `init`, `build`, `serve`, `clean`, and `eject-layout`.
 
-[Unreleased]: https://github.com/CogitoForge-AI/cogito-publish/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/CogitoForge-AI/cogito-publish/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/CogitoForge-AI/cogito-publish/compare/v0.1.0...v0.1.1
 [0.3.0]: https://github.com/CogitoForge-AI/cogito-publish/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/CogitoForge-AI/cogito-publish/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/CogitoForge-AI/cogito-publish/releases/tag/v0.1.0
